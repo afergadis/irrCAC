@@ -16,7 +16,10 @@ include = ["CHANGELOG.md"]
 
 [tool.poetry.dependencies]
 python = "^3.9"
-scipy = "^1.12.0"
+scipy = [
+    { version = ">=1.12.0,<2.0.0", python = "<3.13" },
+    { version = ">=1.14.1,<2.0.0", python = ">=3.13" },
+]
 pandas = [
     { version = ">=2.2.2,<3.0.0", python = "<3.11" },
     { version = ">=2.2.2,<4.0.0", python = ">=3.11" },

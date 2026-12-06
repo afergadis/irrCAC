@@ -178,7 +178,12 @@ test_ids = [f"{key:25s}" for key in expected.keys()]
 def test_bp(data, weights, expected):
     cac = CAC(data, weights=weights, digits=3)
     est = cac.bp()["est"]
-    assert est == expected
+    est_without_p_value = {key: value for key, value in est.items() if key != "p_value"}
+    expected_without_p_value = {
+        key: value for key, value in expected.items() if key != "p_value"
+    }
+    assert est_without_p_value == expected_without_p_value
+    assert est["p_value"] == pytest.approx(expected["p_value"])
 
 
 def test_bp_missing_ratings_are_not_categories():
