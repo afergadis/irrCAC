@@ -496,7 +496,7 @@ class CAC:
         # bkl_mat = (self.weights_mat + self.weights_mat.T) / 2
         lambda_ig_mat = np.zeros((self.n, self.r))
         is_numeric_ratings = (
-            self.ratings.map(lambda x: isinstance(x, (int, float))).all(1).sum()
+            self.ratings.map(lambda x: isinstance(x, (int, float))).all(axis=1).sum()
             == self.n
         )
         if is_numeric_ratings:
