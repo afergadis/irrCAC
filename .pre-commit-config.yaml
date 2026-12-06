@@ -47,15 +47,8 @@ repos:
   - hooks:
       - id: poetry-check
       - id: poetry-lock
-      - id: poetry-export
-        args:
-          - -f
-          - requirements.txt
-          - --without-hashes
-          - -o
-          - requirements.txt
     repo: https://github.com/python-poetry/poetry
-    rev: 1.8.0
+    rev: 2.5.2
   - hooks:
       - id: pytest
         always_run: true
@@ -65,4 +58,13 @@ repos:
         pass_filenames: false
         types:
           - python
+      - id: poetry-export
+        additional_dependencies:
+          - poetry==2.5.2
+          - poetry-plugin-export==1.10.2
+        entry: poetry export -f requirements.txt --without-hashes -o requirements.txt
+        files: ^(.*/)?poetry\.lock$
+        language: python
+        name: poetry-export
+        pass_filenames: false
     repo: local
