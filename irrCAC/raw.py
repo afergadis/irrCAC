@@ -85,6 +85,7 @@ To use weights with the calculations, we pass the type of weights as argument.
 from copy import deepcopy
 
 import numpy as np
+import pandas as pd
 from scipy import stats
 
 from irrCAC.weights import Weights
@@ -167,7 +168,8 @@ class CAC:
         self.n, self.r = self.ratings.shape  # subjects, raters
         self.f = self.n / N
         if categories is None:
-            self.categories = sorted(self.ratings.stack().unique().tolist())
+            values = pd.Series(self.ratings.to_numpy().ravel()).dropna().unique()
+            self.categories = sorted(values.tolist())
         else:
             self.categories = categories
         self.q = len(self.categories)

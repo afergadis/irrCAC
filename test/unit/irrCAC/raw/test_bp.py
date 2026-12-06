@@ -179,3 +179,9 @@ def test_bp(data, weights, expected):
     cac = CAC(data, weights=weights, digits=3)
     est = cac.bp()["est"]
     assert est == expected
+
+
+def test_bp_missing_ratings_are_not_categories():
+    cac = CAC(raw_4raters())
+    assert cac.categories == [1.0, 2.0, 3.0, 4.0, 5.0]
+    assert cac.bp()["est"]["coefficient_value"] == 0.77273

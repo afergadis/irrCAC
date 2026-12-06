@@ -1,6 +1,7 @@
 from unittest import TestCase
 
 import numpy as np
+import pandas as pd
 
 from irrCAC.datasets import (
     raw_4raters,
@@ -24,6 +25,16 @@ class TestGwet(TestCase):
         self.assertEqual(est["confidence_interval"][0], 0.461, "Wrong CI lower value.")
         self.assertEqual(est["confidence_interval"][1], 1, "Wrong CI upper value.")
         self.assertEqual(round(est["p_value"], 5), 0.00021, "Wrong p-value.")
+
+    def test_missing_numeric_ratings_are_not_categories(self):
+        cac = CAC(raw_4raters())
+        self.assertEqual(cac.categories, [1.0, 2.0, 3.0, 4.0, 5.0])
+        self.assertEqual(cac.gwet()["est"]["coefficient_value"], 0.77544)
+
+    def test_missing_string_ratings_are_not_categories(self):
+        ratings = pd.DataFrame({"rater1": ["a", "b", None], "rater2": ["a", None, "c"]})
+        cac = CAC(ratings)
+        self.assertEqual(cac.categories, ["a", "b", "c"])
 
     def test_gwet_raw4raters_bipolar_weights(self):
         data = raw_4raters()
