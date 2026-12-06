@@ -60,7 +60,7 @@ repos:
       - id: pytest
         always_run: true
         entry: poetry run pytest -v
-        language: python
+        language: system
         name: pytest
         pass_filenames: false
         types:
