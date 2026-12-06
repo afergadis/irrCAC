@@ -15,26 +15,22 @@ packages = [{ include = "irrCAC", from = "." }]
 include = ["CHANGELOG.md"]
 
 [tool.poetry.dependencies]
-python = "^3.9"
+python = "^3.11"
 scipy = [
     { version = ">=1.12.0,<2.0.0", python = "<3.13" },
     { version = ">=1.14.1,<2.0.0", python = ">=3.13" },
 ]
-pandas = [
-    { version = ">=2.2.2,<3.0.0", python = "<3.11" },
-    { version = ">=2.2.2,<4.0.0", python = ">=3.11" },
-]
-coverage = "^6.2"
+pandas = ">=2.2.2,<4.0.0"
 
 [tool.poetry.group.dev.dependencies]
-pytest = "^7.1.2"
+pytest = "^9.2.0"
 yapf = "^0.32.0"
 commitizen = "^2.20.4"
 jupyter = "^1.0.0"
 myst-parser = "^0.18.0"
 sphinx-autodoc-typehints = "^1.16.0"
 pre-commit = "^2.17.0"
-tox = "^3.24.5"
+tox = "4.67.2"
 nbsphinx = "^0.8.8"
 Pygments = "^2.11.1"
 Sphinx = "^4.3.2"
@@ -61,28 +57,14 @@ version_variable = ["irrCAC/__init__.py:__version__", "pyproject.toml:version"]
 branch = "master"
 
 [tool.tox]
-legacy_tox_ini = """
-[tox]
-envlist = py39,py310,py311,py312
-isolated_build = true
+requires = ["tox==4.67.2"]
+env_list = ["3.11", "3.12", "3.13", "3.14", "3.15"]
 skip_missing_interpreters = true
 
-[gh-actions]
-python =
-    3.9: py39
-    3.10: py310
-    3.11: py311
-    3.12: py312
-
-[testenv]
-description = Run tests
-require_locked_deps = true
-install_dev_deps = true
-deps =
-  pytest
-commands =
-  pytest
-"""
+[tool.tox.env_run_base]
+description = "Run tests"
+deps = ["pytest>=9.2.0,<10"]
+commands = [["pytest"]]
 
 [tool.flake8]
 per-file-ignores = "irrCAC/__init__py: E501"
