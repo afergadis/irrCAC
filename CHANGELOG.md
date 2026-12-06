@@ -1,3 +1,14 @@
+## 0.4.5 (2026-12-06)
+
+### Fix
+
+- exclude missing ratings from inferred categories
+
+### Build
+
+- support pandas 3
+- relax the scipy pin so Python 3.13 can resolve a compatible version
+
 ## 0.4.4 (2024-11-05)
 
 ### Fix

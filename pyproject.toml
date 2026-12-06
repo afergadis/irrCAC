@@ -1,6 +1,6 @@
 [tool.poetry]
 name = "irrCAC"
-version = "0.4.4"
+version = "0.4.5"
 description = "Degree of agreement among raters."
 authors = ["Aris Fergadis"]
 keywords = [
@@ -45,7 +45,7 @@ pudb = "^2024.1.2"
 
 [tool.commitizen]
 name = "cz_conventional_commits"
-version = "0.4.4"
+version = "0.4.5"
 tag_format = "$version"
 version_type = "semver"
 version_provider = "poetry"
